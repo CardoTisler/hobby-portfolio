@@ -8,7 +8,6 @@ import CostSummary from '@/components/CostSummary.astro';
 import ProgressTimeline from '@/components/ProgressTimeline.astro';
 import L from '@/components/L.astro';
 import { getProjects, type BilingualProject } from '@/lib/projects';
-import { dateLocales } from '@/i18n/ui';
 import { both, i18nAttrs, tt } from '@/i18n/utils';
 
 export async function getStaticPaths() {
@@ -37,7 +36,7 @@ const hasBeforeAfter = project.data.beforeImage && project.data.afterImage;
 const hasDetails = project.data.date || project.data.material || project.data.dimensions || project.data.finish;
 
 const completed = project.data.date && both((lang) =>
-  project.data.date!.toLocaleDateString(dateLocales[lang], {
+  project.data.date!.toLocaleDateString('en-GB', {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -159,7 +158,7 @@ const resolvedProgress = project.data.progress?.map((step, i) => {
                       <div class="pair"><dt><L text={tt('project.dimensions')} /></dt><dd><L text={field('dimensions')} /></dd></div>
                     )}
                     {completed && (
-                      <div class="pair"><dt><L text={tt('project.completed')} /></dt><dd><L text={completed} /></dd></div>
+                      <div class="pair"><dt><L text={tt('project.date')} /></dt><dd><L text={completed} /></dd></div>
                     )}
                   </dl>
                 </div>

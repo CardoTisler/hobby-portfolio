@@ -45,7 +45,7 @@ const en = {
   'project.material': 'Material',
   'project.finish': 'Finish',
   'project.dimensions': 'Dimensions',
-  'project.completed': 'Completed',
+  'project.date': 'Date',
   'project.materialCosts': 'Material Costs',
   'project.total': 'Total',
   'project.show': 'Show',
@@ -90,7 +90,7 @@ const et: Partial<Record<UIKey, string>> = {
   'project.material': 'Materjal',
   'project.finish': 'Viimistlus',
   'project.dimensions': 'Mõõdud',
-  'project.completed': 'Valmis',
+  'project.date': 'Kuupäev',
   'project.materialCosts': 'Materjali hind',
   'project.total': 'Kokku',
   'project.show': 'Näita',
@@ -108,8 +108,3 @@ const et: Partial<Record<UIKey, string>> = {
 };
 
 export const ui: Record<Lang, Partial<Record<UIKey, string>>> = { en, et };
-
-export const dateLocales: Record<Lang, string> = {
-  et: 'et-EE',
-  en: 'en-GB',
-};
